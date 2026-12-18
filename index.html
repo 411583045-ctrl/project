@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="透過互動闖關認識核能、輻射與常見迷思。">
+  <title>核能知多少？｜互動科普遊戲</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="site-shell">
+    <header class="topbar">
+      <a class="brand" href="#home" aria-label="回到首頁"><span class="brand-mark">☢</span><span>核能知多少？<small>NUCLEAR KNOWLEDGE LAB</small></span></a>
+      <button class="menu-toggle" id="menuToggle" aria-label="切換導覽選單">☰</button>
+      <nav id="mainNav" aria-label="主要導覽">
+        <button class="nav-link active" data-page="home">首頁</button>
+        <button class="nav-link" data-page="quiz">迷思破解</button>
+        <button class="nav-link" data-page="learn">核能小教室</button>
+        <button class="nav-link" data-page="monitor">即時輻射監測</button>
+      </nav>
+    </header>
+
+    <main>
+      <section class="page active" id="home">
+        <div class="hero">
+          <div class="hero-copy">
+            <div class="eyebrow"><span class="pulse"></span> SCIENCE · KNOWLEDGE · DISCOVERY</div>
+            <h1>核能知多少？<br><span>用知識破解迷思</span></h1>
+            <p>核能是什麼？輻射一定很可怕嗎？透過簡單的互動挑戰，認識核能發電、輻射與生活中的科學。</p>
+            <div class="hero-actions"><button class="btn primary" data-go="quiz">開始挑戰 <span>→</span></button><button class="btn ghost" data-go="learn">先看看知識</button></div>
+            <div class="hero-note">適合初學者的核能科普小遊戲</div>
+          </div>
+          <div class="hero-art" aria-label="原子示意圖"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div><div class="nucleus">核</div><span class="electron e1"></span><span class="electron e2"></span><span class="electron e3"></span><div class="art-label label-a">SCIENCE</div><div class="art-label label-b">ENERGY</div></div>
+        </div>
+
+        <div class="stats-grid">
+          <article class="stat-card"><span class="stat-icon blue">✦</span><div><strong>破解迷思</strong><small>用題目認識正確觀念</small></div></article>
+          <article class="stat-card"><span class="stat-icon green">⚛</span><div><strong>核能知識</strong><small>了解核能如何運作</small></div></article>
+          <article class="stat-card"><span class="stat-icon orange">⌁</span><div><strong>真實監測</strong><small>連結官方環境輻射資料</small></div></article>
+        </div>
+
+        <section class="section-block intro-block">
+          <div class="section-heading"><div><div class="eyebrow">ABOUT THIS PROJECT</div><h2>專題介紹</h2></div><span class="tag">自行填寫</span></div>
+          <div class="intro-placeholder"><label for="projectIntro">在這裡填入你的專題介紹</label><textarea id="projectIntro" placeholder="（此欄刻意留白，請自行輸入專題動機、製作目的或內容介紹……）" rows="5"></textarea><p>提示：可以介紹製作這個遊戲的原因、希望玩家學到什麼，以及資料來源。</p></div>
+        </section>
+
+        <section class="section-block">
+          <div class="section-heading"><div><div class="eyebrow">EXPLORE THE TOPICS</div><h2>探索學習內容</h2></div></div>
+          <div class="topic-grid">
+            <button class="topic-card" data-go="quiz"><span class="topic-number">01 / QUIZ</span><span class="topic-symbol">?</span><h3>常見迷思破解</h3><p>測試你對核能與輻射的認識。</p><span class="topic-arrow">進入挑戰 ↗</span></button>
+            <button class="topic-card" data-go="learn"><span class="topic-number">02 / LEARN</span><span class="topic-symbol">⚛</span><h3>核能小教室</h3><p>從核分裂到核電廠，建立基本概念。</p><span class="topic-arrow">開始閱讀 ↗</span></button>
+            <button class="topic-card" data-go="monitor"><span class="topic-number">03 / LIVE DATA</span><span class="topic-symbol">⌁</span><h3>即時輻射監測</h3><p>前往官方網站查看台灣各地監測資訊。</p><span class="topic-arrow">查看資料 ↗</span></button>
+          </div>
+        </section>
+      </section>
+
+      <section class="page" id="quiz">
+        <div class="page-heading"><div class="eyebrow">LEVEL 01 · MYTH BUSTER</div><h1>迷思破解</h1><p>判斷敘述是否正確，看看你能破解多少常見迷思。</p></div>
+        <div class="quiz-layout">
+          <aside class="quiz-side panel"><div class="side-label">YOUR PROGRESS</div><div class="score-number" id="scoreNumber">0<span> 分</span></div><div class="progress-track"><div id="progressBar"></div></div><p id="progressText">第 1 題，共 8 題</p><div class="side-tip"><strong>小提示</strong><p>答題後會顯示解釋。答錯也沒關係，重點是理解背後的科學。</p></div></aside>
+          <div class="question-panel panel" id="questionPanel">
+            <div class="question-top"><span class="question-type">TRUE OR FALSE</span><span id="questionCount">QUESTION 01 / 08</span></div>
+            <h2 id="questionText">載入題目中……</h2>
+            <div class="answer-buttons" id="answerButtons"><button class="answer-btn" data-answer="true">✓　正確</button><button class="answer-btn" data-answer="false">✕　錯誤</button></div>
+            <div class="feedback" id="feedback" aria-live="polite" hidden></div>
+            <div class="question-bottom"><span>選擇一個答案來作答</span><button class="btn primary" id="nextQuestion" disabled>下一題 →</button></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="page" id="learn">
+        <div class="page-heading"><div class="eyebrow">LEVEL 02 · SCIENCE CLASS</div><h1>核能小教室</h1><p>用幾個簡單概念，了解核能、輻射與核電廠。</p></div>
+        <div class="lesson-grid">
+          <article class="lesson-card"><div class="lesson-icon">⚛</div><div class="lesson-kicker">01 · BASIC CONCEPT</div><h2>什麼是核能？</h2><p>核能是原子核發生變化時所釋放的能量。核電廠主要利用重原子核分裂時釋放的能量，將水加熱產生蒸汽，再推動汽輪機發電。</p><div class="mini-fact"><b>關鍵字</b> 原子核、核分裂、能量轉換</div></article>
+          <article class="lesson-card"><div class="lesson-icon">♨</div><div class="lesson-kicker">02 · HOW IT WORKS</div><h2>核電廠如何發電？</h2><ol class="steps"><li><b>核分裂</b><span>反應釋放熱能。</span></li><li><b>加熱水</b><span>熱能讓水產生蒸汽。</span></li><li><b>推動汽輪機</b><span>蒸汽帶動汽輪機旋轉。</span></li><li><b>產生電力</b><span>發電機將機械能轉為電能。</span></li></ol></article>
+          <article class="lesson-card"><div class="lesson-icon">〰</div><div class="lesson-kicker">03 · RADIATION</div><h2>什麼是輻射？</h2><p>輻射是能量以粒子或電磁波形式傳遞的現象。生活中有天然背景輻射，例如宇宙射線、土壤及部分天然物質，也有醫療等人為來源。</p><div class="mini-fact"><b>注意</b> 輻射、放射性物質與放射性污染不是同一個概念。</div></article>
+          <article class="lesson-card"><div class="lesson-icon">⌁</div><div class="lesson-kicker">04 · MEASUREMENT</div><h2>μSv/h 是什麼？</h2><p>μSv/h（微西弗／小時）是表示每小時劑量率的單位，常用於環境輻射監測。讀取數值時，也要同時注意測站位置、測量時間與官方說明。</p><div class="mini-fact"><b>記住</b> 單一數值不能直接代表個人的健康風險。</div></article>
+        </div>
+        <div class="notice"><span>ⓘ</span><p><b>科學小提醒：</b>核能議題涉及能源供應、環境、核廢料與安全管理等多個面向。閱讀資訊時應確認資料來源、時間與適用範圍，避免只憑單一說法下結論。</p></div>
+      </section>
+
+      <section class="page" id="monitor">
+        <div class="page-heading"><div class="eyebrow">LEVEL 03 · LIVE MONITORING</div><h1>台灣環境輻射監測</h1><p>連結核能安全委員會環境輻射監測網，查看各地官方監測資訊。</p></div>
+        <div class="monitor-intro panel"><div class="monitor-symbol">⌁</div><div><div class="side-label">OFFICIAL DATA SOURCE</div><h2>核能安全委員會｜環境輻射監測網</h2><p>官方網站提供台灣各地環境輻射監測站資訊。請以官方頁面顯示的測站數據及更新時間為準。</p><a class="btn primary external" href="https://rmsp.nusc.gov.tw/index.html" target="_blank" rel="noopener">開啟官方監測網站 ↗</a></div></div>
+        <div class="monitor-frame-wrap"><div class="frame-heading"><div><span class="live-dot"></span><b>官方監測網頁</b></div><span class="frame-caption">若下方無法顯示，請使用上方按鈕開啟</span></div><iframe title="核能安全委員會環境輻射監測網" src="https://rmsp.nusc.gov.tw/index.html" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+        <div class="range-grid"><article class="range-card"><span class="range-dot green"></span><div><b>0.2 μSv/h 以下</b><p>官方標示：一般背景輻射範圍</p></div></article><article class="range-card"><span class="range-dot yellow"></span><div><b>0.2～20 μSv/h</b><p>官方標示：加強偵測調查</p></div></article><article class="range-card"><span class="range-dot red"></span><div><b>20 μSv/h 以上</b><p>官方標示：執行輻射緊急偵測</p></div></article></div>
+        <div class="notice"><span>ⓘ</span><p>以上為官方網站提供的監測分級說明，不等同於個人健康風險或醫療判斷。監測資料會隨時間更新，請留意測站、時間與單位；如有疑慮，以主管機關公告為準。</p></div>
+        <p class="source-line">資料來源：<a href="https://rmsp.nusc.gov.tw/index.html" target="_blank" rel="noopener">核能安全委員會環境輻射監測網</a>。本遊戲不自行修改或推估官方監測數值。</p>
+      </section>
+    </main>
+    <footer><div class="footer-brand">☢ 核能知多少？</div><p>互動式核能科普小遊戲｜以公開資訊促進科學理解</p><span>資料查詢請以官方最新公告為準。</span></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
